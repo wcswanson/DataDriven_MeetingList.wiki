@@ -19,3 +19,19 @@ To complete this section, I made the mistake of not recording the server error, 
     'System.Data.Design.InternalException' was thrown.
 
     Line 1:  <?xml version="1.0" encoding="utf-8"?>`
+
+No matter what I tried I could not find a solution nor could I find anything in the .xsd file that caused the parser error.
+
+Being stubborn, I started another project that consists of a simple web page to display the data from the gridview using a SQLDataSource instead of a dataset.  This was quick to write and quick to work. So I tried moving it to my server and it failed. The program failed for the .Net Framework Provider could not be found. The System.Data.SQLite.dll is in the bin file and then SQLite database file is in the App_Data folder. 
+The DbProviderFactories was in place:
+
+    '<system.data>
+      <DbProviderFactories>
+        <remove invariant="System.Data.SQLite"/>
+        <add name="SQLite Data Provider" invariant="System.Data.SQLite" description=".Net Framework Data Provider for       SQLite" type="System.Data.SQLite.SQLiteFactory, System.Data.SQLite" /> 
+        </DbProviderFactories> 
+     </system.data>'
+
+The help on the SQLite mentioned that all the files need to run  SQLite should be local and not in the GAC etc. since it is designed to be deployed to other machines. After a long bike ride, I found the error in the connection string: providerName=”Devart.Data.SQLite” this is not the same as System.Data.SQLite. Och! The System.Data.SQLite.dll is in the bin folder, but not the Devart.Data.SQLite.dll.  Now I could get the data to display on my server, but when I tried WinHost server, I received the error: Exception Details: System.Security.SecurityException:  The cure was just a matter of adding <trust level="Full" /> to the <system.web> section of the web.config file. Now it works on WinHost. (I was just trying to get the error message for this section, not the solution.)  
+ 
+
