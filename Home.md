@@ -15,6 +15,6 @@ A desktop app was written to display and update the database. Then I was able to
 
 To complete this section, I made the mistake of not recording the server error, so I went back to the code that caused the error. I first attempted to use a dataset which works great for the desktop apps. But when I tried to use the dataset within asp.net, the parser error was raised:
 
-`Parser Error Message: Failed to generate code. Exception of type 'System.Data.Design.InternalException' was thrown.
+    `Parser Error Message: Failed to generate code. Exception of type 'System.Data.Design.InternalException' was thrown.
 
-Line 1:  <?xml version="1.0" encoding="utf-8"?>`
+    Line 1:  <?xml version="1.0" encoding="utf-8"?>`
