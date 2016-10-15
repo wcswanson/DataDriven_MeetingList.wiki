@@ -32,6 +32,21 @@ The DbProviderFactories was in place:
         </DbProviderFactories> 
      </system.data>'
 
-The help on the SQLite mentioned that all the files need to run  SQLite should be local and not in the GAC etc. since it is designed to be deployed to other machines. After a long bike ride, I found the error in the connection string: providerName=”Devart.Data.SQLite” this is not the same as System.Data.SQLite. Och! The System.Data.SQLite.dll is in the bin folder, but not the Devart.Data.SQLite.dll.  Now I could get the data to display on my server, but when I tried WinHost server, I received the error: Exception Details: System.Security.SecurityException:  The cure was just a matter of adding <trust level="Full" /> to the <system.web> section of the web.config file. Now it works on WinHost. (I was just trying to get the error message for this section, not the solution.)  
+The help on the SQLite mentioned that all the files need to run  SQLite should be local and not in the GAC etc. since it is designed to be deployed to other machines. After a long bike ride, I found the error in the connection string: providerName=”Devart.Data.SQLite” this is not the same as System.Data.SQLite. Och! The System.Data.SQLite.dll is in the bin folder, but not the Devart.Data.SQLite.dll.  Now I could get the data to display on my server, but when I tried WinHost server, I received the error: Exception Details: System.Security.SecurityException:  The cure was just a matter of adding <trust level="Full" /> to the <system.web> section of the web.config file. Now it works on WinHost. (I was just trying to get the error message for this section, not the solution.) 
+
+##SQL Server
+
+Web site template (vb) was used since I need to use security or the membership provider. The database was created with the time, day, and meeting list tables. A view is used to get the distinct names for the towns. The default page was created for all to view the meeting list. A folder ListUpdate was created to hold the page to be used for the inserts, updates and deletes. This is also used for the membership provider for security. The gridview is easy to use for the updates and deletes but not the inserts. To do the inserts, the required fields was place on a panel to be displayed when the add button is called. The insert was manually coded.
+ 
+Adding the membership provider with in the website template was easy until it was published to WinHost. Then more challenges arose.
+
+##Membership Provider (WinHost)
+In setting up the Membership Provider on my own machine I ran into this error:
+
+![Error](https://github.com/wcswanson/DataDriven_MeetingList/blob/master/doc/dbEngine8.PNG)
+
+I could not get past this error. The link to the WinHost knowledge base file was broken. Tech support sent me the detail steps to follow to set up the membership provider. For some reason I did not find it from my web search. Following the steps through the wizard did the trick. The membership provider is now working on my local machine. 
+
+But when opening the Manage.asxp page from the WinHost, the error is received:
  
 
