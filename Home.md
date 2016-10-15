@@ -43,7 +43,7 @@ Adding the membership provider with in the website template was easy until it wa
 ##Membership Provider (WinHost)
 In setting up the Membership Provider on my own machine I ran into this error:
 
-![Error](https://github.com/wcswanson/DataDriven_MeetingList/blob/master/doc/dbEngine8.PNG)
+![Error](https://github.com/wcswanson/DataDriven_MeetingList/doc/dbEngine8.PNG)
 
 I could not get past this error. The link to the WinHost knowledge base file was broken. Tech support sent me the detail steps to follow to set up the membership provider. For some reason I did not find it from my web search. Following the steps through the wizard did the trick. The membership provider is now working on my local machine. 
 
