@@ -6,4 +6,5 @@ The website for the group is hosted on a Unix box and the tools that I know can 
 
 This project results with this screen:
 
-![MeetingList img](https://github.com/wcswanson/Data-Driven-Meeting-List/doc/MeetingListView.PNG)
+![Meeting List](https://github.com/wcswanson/Data-Driven-Meeting-List/doc/MeetingListView.PNG)
+![My Unicorn](https://github.com/unicorn.png)
