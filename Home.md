@@ -7,3 +7,14 @@ The website for the group is hosted on a Unix box and the tools that I know can 
 This project results with this screen:
 
 ![Meeting List](https://github.com/wcswanson/DataDriven_MeetingList/blob/master/doc/MeetingListView.png)
+
+##Compact Database
+Since I am familiar with SQL Server, I decided to try the compact database. As I started the research on the compact database. SQLite appeared on the radar. So I decided to try it. 
+
+A desktop app was written to display and update the database. Then I was able to create a website with this database and have it working on my IIS server. But when I uploaded it to WinHost, it would not run. 
+
+To complete this section, I made the mistake of not recording the server error, so I went back to the code that caused the error. I first attempted to use a dataset which works great for the desktop apps. But when I tried to use the dataset within asp.net, the parser error was raised:
+
+`Parser Error Message: Failed to generate code. 
+Exception of type ''System.Data.Design.InternalException'' was thrown.
+Line 1:  <?xml version="1.0" encoding="utf-8"?>`
