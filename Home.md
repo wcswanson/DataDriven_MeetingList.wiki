@@ -20,7 +20,7 @@ This project results with this screen:
 * Website template
 * WinHost
 
-##Compact Database
+##Compact Database --> SQLite
 Since I am familiar with SQL Server, I decided to try the compact database. As I started the research on the compact database. SQLite appeared on the radar. So I decided to try it. 
 
 A desktop app was written to display and update the database. Then I was able to create a website with this database and have it working on my IIS server. But when I uploaded it to WinHost, it would not run. 
@@ -59,8 +59,9 @@ In setting up the Membership Provider on my own machine I ran into this error:
 
 I could not get past this error. The link to the WinHost knowledge base file was broken. Tech support sent me the detail steps to follow to set up the membership provider. For some reason I did not find it from my web search. Following the steps through the wizard did the trick. The membership provider is now working on my local machine. 
 
-But when opening the Manage.asxp page from the WinHost, the error is received:
-    `Exception Details: System.ComponentModel.Win32Exception: The system cannot find the file specified
+But when opening the Manage.aspx page from the WinHost, the error is received:
+
+    ` Exception Details: System.ComponentModel.Win32Exception: The system cannot find the file specified
 
     Source Error:
 
@@ -95,19 +96,18 @@ After many different methods of trying to solve the issue of going through the i
 
 ## Conclusion and Where to go from here
 What works for one in their environment may not work for me in my environment. So try different methods.
-
-*Instead of using a dataset, try using a SQLDataSource (asp.net).
-*Use the correct database names and user ids (databaseName and databaseName_user for WinHost)
-*Working with WinHost is easy with FileZilla and IIS remote connection. To work with the website through the WinHost website is near impossible.
-*The connection strings used on the WinHost server can be used exactly as is locally. This is how I exposed the trust level.
-*It helps to read the error message in detail. This is how I found the error in the connection string. Also by reading the details, the Devart.Data.SQLite was found not to exists in the bin folder, but the System.Data.SQLite did exists.
-*If a factory is used to register a dll, be sure it is the same one used in the connection string. This bug was hard to find since it would work on my local machine but not WinHost. 
-*Ask for help. Give a detail solution when found. 
-*Try not to get discouraged and try to get the project working.
+* Instead of using a dataset, try using a SQLDataSource (asp.net).
+* Use the correct database names and user ids (databaseName and databaseName_user for WinHost)
+* Working with WinHost is easy with FileZilla and IIS remote connection. To work with the website through the WinHost website is near impossible.
+* The connection strings used on the WinHost server can be used exactly as is locally. This is how I exposed the trust level.
+* It helps to read the error message in detail. This is how I found the error in the connection string. Also by reading the details, the Devart.Data.SQLite was found not to exists in the bin folder, but the System.Data.SQLite did exists.
+* If a factory is used to register a dll, be sure it is the same one used in the connection string. This bug was hard to find since it would work on my local machine but not WinHost. 
+* Ask for help. Give a detail solution when found. 
+* Try not to get discouraged and try to get the project working.
 
 ###Next steps:
-1 Post code for inserts, updates, and deletes.
-1 Try to get the inserts, updates and deletes to work with SQLite.
+1. Post code for inserts, updates, and deletes.
+1. Try to get the inserts, updates and deletes to work with SQLite.
 1 Write up the steps taken to do the simple page to display the list.
 1 Redo the pages in the website.
 1 On GitHub, it looks like there maybe some sample code to update a website when a pdf or news article is added to a folder. 
