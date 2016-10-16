@@ -80,7 +80,7 @@ After doing research on the WinHost forum, it was suggested to set the Trust Lev
         </securityPolicy>'
 
 This did not work. I had to fill out a support ticket to reset the ACL.
-Also, it helps to double check the connection string to be sure the server name, database name, user id, and  passwords are correct. (<gr> & oops!)
+Also, it helps to double check the connection string to be sure the server name, database name, user id, and  passwords are correct. It is amazing how little things like that get past quality control. 
 
 After getting this all to work on WinHost, I the set up an iframe to display the data from a unix host. Moving onto the next item in the bucket, I viewed a C# course on Lynda.com. I decide to learn C# because many of my questions in VB.Net were answered in C#. 
 
