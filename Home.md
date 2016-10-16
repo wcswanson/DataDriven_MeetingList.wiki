@@ -9,16 +9,16 @@ This project results with this screen:
 ![Meeting List](https://github.com/wcswanson/DataDriven_MeetingList/blob/master/doc/MeetingListView.png)
 
 ##Tools Used and Environment Used:
-*Windows 7 Pro
-*IIS Server 8
-*Firefox browser
-*Visual Studio 2012
-*VB
-*C#
-*ASP.NET 4.5
-*Web Page for a real simple website
-*Website template
-*WinHost
+* Windows 7 Pro
+* IIS Server 8
+* Firefox browser
+* Visual Studio 2012
+* VB
+* C#
+* ASP.NET 4.5
+* Web Page for a real simple website
+* Website template
+* WinHost
 
 ##Compact Database
 Since I am familiar with SQL Server, I decided to try the compact database. As I started the research on the compact database. SQLite appeared on the radar. So I decided to try it. 
