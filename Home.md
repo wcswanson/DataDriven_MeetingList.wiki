@@ -28,9 +28,9 @@ This project results with this screen:
 ##Compact Database --> SQLite
 Since I am familiar with SQL Server, I decided to try the compact database. As I started the research on the compact database. SQLite appeared on the radar. So I decided to try it. 
 
-A desktop app was written to display and update the database. Then I was able to create a website with this database and have it working on my IIS server. But when I uploaded it to WinHost, it would not run. 
+A desktop application was written to display and update the database. Then I was able to create a website with this database and have it working on my IIS server. But when I uploaded it to WinHost, it would not run. 
 
-To complete this section, I made the mistake of not recording the server error, so I went back to the code that caused the error. I first attempted to use a dataset which works great for the desktop apps. But when I tried to use the dataset within asp.net, the parser error was raised:
+To complete writing this section, I made the mistake of not recording the server error, so I went back to the code that caused the error. I first attempted to use a dataset which works great for the desktop apps. But when I tried to use the dataset within asp.net, the parser error was raised:
 
     `Parser Error Message: Failed to generate code. Exception of type 
     'System.Data.Design.InternalException' was thrown.
@@ -52,7 +52,6 @@ The DbProviderFactories was in place:
 The help on the SQLite mentioned that all the files need to run  SQLite should be local and not in the GAC etc. since it is designed to be deployed to other machines. After a long bike ride, I found the error in the connection string: providerName=”Devart.Data.SQLite” this is not the same as System.Data.SQLite. Och! The System.Data.SQLite.dll is in the bin folder, but not the Devart.Data.SQLite.dll.  Now I could get the data to display on my server, but when I tried WinHost server, I received the error: Exception Details: System.Security.SecurityException:  The cure was just a matter of adding <trust level="Full" /> to the <system.web> section of the web.config file. Now it works on WinHost. (I was just trying to get the error message for this section, not the solution.) 
 
 ##SQL Server
-
 Web site template (vb) was used since I need to use security or the membership provider. The database was created with the time, day, and meeting list tables. A view is used to get the distinct names for the towns. The default page was created for all to view the meeting list. A folder ListUpdate was created to hold the page to be used for the inserts, updates and deletes. This is also used for the membership provider for security. The gridview is easy to use for the updates and deletes but not the inserts. To do the inserts, the required fields was place on a panel to be displayed when the add button is called. The insert was manually coded.
  
 Adding the membership provider with in the website template was easy until it was published to WinHost. Then more challenges arose.
@@ -87,7 +86,7 @@ After doing research on the WinHost forum, it was suggested to set the Trust Lev
 This did not work. I had to fill out a support ticket to reset the ACL.
 Also, it helps to double check the connection string to be sure the server name, database name, user id, and  passwords are correct. It is amazing how little things like that get past quality control. 
 
-After getting this all to work on WinHost, I the set up an iframe to display the data from a unix host. Moving onto the next item in the bucket, I viewed a C# course on Lynda.com. I decide to learn C# because many of my questions in VB.Net were answered in C#. 
+After getting this all to work on WinHost, I the set up an iframe to display the data from a Unix box. Moving onto the next item in the bucket, I viewed a C# course on Lynda.com. I decide to learn C# because many of my questions in VB.Net were answered in C#. 
 
 ##C#  Lynda.com
 One of the first things I learned here was that C# was modeled after Java not C++. That helped me to understand why I did not comprehend the help files to my VB.Net questions that were written in C#. After completing the course, I went back to take a look at the Meeting List project on the web. When I did a filter on the list, I promptly received an error message. The filter works going directly to WinHost but not through the iframe. The machine key was inserted into the web.config file and it still did not work. Then I decided to rewrite the entire project in C#. 
