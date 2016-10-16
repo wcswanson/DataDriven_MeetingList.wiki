@@ -61,7 +61,7 @@ I could not get past this error. The link to the WinHost knowledge base file was
 
 But when opening the Manage.aspx page from the WinHost, the error is received:
 
-    ` Exception Details: System.ComponentModel.Win32Exception: The system cannot find the file specified
+    `Exception Details: System.ComponentModel.Win32Exception: The system cannot find the file specified
 
     Source Error:
 
@@ -71,7 +71,7 @@ But when opening the Manage.aspx page from the WinHost, the error is received:
     Line 32: setPassword.Visible = Not hasLocalPassword
     Line 33: changePassword.Visible = hasLocalPassword
 
-    Source File: E:\web\wcswanso\DEIG1\Account\Manage.aspx.vb Line: 31 `
+    Source File: E:\web\wcswanso\DEIG1\Account\Manage.aspx.vb Line: 31 `    
 
 After doing research on the WinHost forum, it was suggested to set the Trust Level to full in the web.config file.
     `<system.web>
@@ -108,10 +108,10 @@ What works for one in their environment may not work for me in my environment. S
 ###Next steps:
 1. Post code for inserts, updates, and deletes.
 1. Try to get the inserts, updates and deletes to work with SQLite.
-1 Write up the steps taken to do the simple page to display the list.
-1 Redo the pages in the website.
-1 On GitHub, it looks like there maybe some sample code to update a website when a pdf or news article is added to a folder. 
-1 Use something like a web service so other organizations can use the meeting list. 
+1. Write up the steps taken to do the simple page to display the list.
+1. Redo the pages in the website.
+1. On GitHub, it looks like there maybe some sample code to update a website when a pdf or news article is added to a folder. 
+1. Use something like a web service so other organizations can use the meeting list. 
 
 
 
