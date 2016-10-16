@@ -8,6 +8,11 @@ This project results with this screen:
 
 ![Meeting List](https://github.com/wcswanson/DataDriven_MeetingList/blob/master/doc/MeetingListView.png)
 
+###Features:
+* Meetings can be sorted by clicking on the column name.
+* The list can be filtered on day, time, or town on any of the previous, some of the previous, all of the previous or none of the previous.
+* The results can be exported to a csv file.
+
 ##Tools Used and Environment Used:
 * Windows 7 Pro
 * IIS Server 8
