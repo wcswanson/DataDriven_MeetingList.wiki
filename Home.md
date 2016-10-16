@@ -8,6 +8,18 @@ This project results with this screen:
 
 ![Meeting List](https://github.com/wcswanson/DataDriven_MeetingList/blob/master/doc/MeetingListView.png)
 
+##Tools Used and Environment Used:
+*Windows 7 Pro
+*IIS Server 8
+*Firefox browser
+*Visual Studio 2012
+*VB
+*C#
+*ASP.NET 4.5
+*Web Page for a real simple website
+*Website template
+*WinHost
+
 ##Compact Database
 Since I am familiar with SQL Server, I decided to try the compact database. As I started the research on the compact database. SQLite appeared on the radar. So I decided to try it. 
 
@@ -48,5 +60,65 @@ In setting up the Membership Provider on my own machine I ran into this error:
 I could not get past this error. The link to the WinHost knowledge base file was broken. Tech support sent me the detail steps to follow to set up the membership provider. For some reason I did not find it from my web search. Following the steps through the wizard did the trick. The membership provider is now working on my local machine. 
 
 But when opening the Manage.asxp page from the WinHost, the error is received:
- 
+    `Exception Details: System.ComponentModel.Win32Exception: The system cannot find the file specified
+
+    Source Error:
+
+    Line 29: If Not IsPostBack Then
+    Line 30: ' Determine the sections to render
+    Line 31: Dim hasLocalPassword = OpenAuth.HasLocalPassword(User.Identity.Name)
+    Line 32: setPassword.Visible = Not hasLocalPassword
+    Line 33: changePassword.Visible = hasLocalPassword
+
+    Source File: E:\web\wcswanso\DEIG1\Account\Manage.aspx.vb Line: 31 `
+
+After doing research on the WinHost forum, it was suggested to set the Trust Level to full in the web.config file.
+    `<system.web>
+        <securityPolicy>
+           <trustLevel name="Full" policyFile="internal" />
+        </securityPolicy>'
+
+This did not work. I had to fill out a support ticket to reset the ACL.
+Also, it helps to double check the connection string to be sure the server name, database name, user id, and  passwords are correct. (<gr> & oops!)
+
+After getting this all to work on WinHost, I the set up an iframe to display the data from a unix host. Moving onto the next item in the bucket, I viewed a C# course on Lynda.com. I decide to learn C# because many of my questions in VB.Net were answered in C#. 
+
+##C#  Lynda.com
+One of the first things I learned here was that C# was modeled after Java not C++. That helped me to understand why I did not comprehend the help files to my VB.Net questions that were written in C#. After completing the course, I went back to take a look at the Meeting List project on the web. When I did a filter on the list, I promptly received an error message. The filter works going directly to WinHost but not through the iframe. The machine key was inserted into the web.config file and it still did not work. Then I decided to rewrite the entire project in C#. 
+
+Code for this project exists only in the Get Meetings selection, insert a new meeting command, and export command.
+The rest of the works was in setting up the asp.net page.
+
+Then I revisited the website and tried to do a filter on the meeting list through the iframe. It promptly crashed.
+
+After many different methods of trying to solve the issue of going through the iframe, I tried creating just a simple web page project and the filter now works. The update work around is to give the person who does the updates the link to the WinHost folder, instead of going through the iframe. 
+
+## Conclusion and Where to go from here
+What works for one in their environment may not work for me in my environment. So try different methods.
+
+*Instead of using a dataset, try using a SQLDataSource (asp.net).
+*Use the correct database names and user ids (databaseName and databaseName_user for WinHost)
+*Working with WinHost is easy with FileZilla and IIS remote connection. To work with the website through the WinHost website is near impossible.
+*The connection strings used on the WinHost server can be used exactly as is locally. This is how I exposed the trust level.
+*It helps to read the error message in detail. This is how I found the error in the connection string. Also by reading the details, the Devart.Data.SQLite was found not to exists in the bin folder, but the System.Data.SQLite did exists.
+*If a factory is used to register a dll, be sure it is the same one used in the connection string. This bug was hard to find since it would work on my local machine but not WinHost. 
+*Ask for help. Give a detail solution when found. 
+*Try not to get discouraged and try to get the project working.
+
+###Next steps:
+1 Post code for inserts, updates, and deletes.
+1 Try to get the inserts, updates and deletes to work with SQLite.
+1 Write up the steps taken to do the simple page to display the list.
+1 Redo the pages in the website.
+1 On GitHub, it looks like there maybe some sample code to update a website when a pdf or news article is added to a folder. 
+1 Use something like a web service so other organizations can use the meeting list. 
+
+
+
+
+
+
+
+
+
 
